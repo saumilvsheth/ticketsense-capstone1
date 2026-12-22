@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+from datetime import timezone
 import sys
 from collections import Counter
 from pathlib import Path
@@ -57,6 +58,22 @@ STATUS_LABEL = {"sent": "✅ Sent automatically", "pending_analyst": "🟡 Waiti
 
 # --- decision record ----------------------------------------------------------------------------------------
 MONEY_ACTIONS = ("CANCEL_ORDER", "START_REFUND")
+
+
+def utc(ts) -> str:
+    """Review times are stored in UTC; show them labelled so nobody reads them as local time."""
+    if ts is None:
+        return ""
+    if getattr(ts, "tzinfo", None) is not None:
+        ts = ts.astimezone(timezone.utc)
+    return f"{str(ts)[:16]} UTC"
+
+
+def review_table(rows, cols):
+    """Review rows for display, with the time column labelled UTC."""
+    df = pd.DataFrame([{("time (UTC)" if k == "created_at" else k): (utc(r[k])[:-4] if k == "created_at" else r[k])
+                        for k in cols} for r in rows])
+    return df
 
 
 def order_change_line(ticket):
@@ -129,7 +146,7 @@ def render_record(rec, reviews=None, ticket=None):
         st.caption("replayed = answered from a saved real model answer (no new API call).")
     if reviews:
         st.markdown("**Review history**")
-        st.dataframe(pd.DataFrame([{k: r[k] for k in ("created_at", "role", "reviewer", "decision", "note")} for r in reviews]),
+        st.dataframe(review_table(reviews, ("created_at", "role", "reviewer", "decision", "note")),
                      hide_index=True, width="stretch")
 
 
@@ -221,7 +238,7 @@ def page_review():
                 r = recs[-1]
                 verdict = "approve" if r["decision"] == "recommend_approve" else "reject"
                 box = st.success if verdict == "approve" else st.warning
-                box(f"**Analyst recommends: {verdict}** ({r['reviewer']}, {str(r['created_at'])[:16]})"
+                box(f"**Analyst recommends: {verdict}** ({r['reviewer']}, {utc(r['created_at'])})"
                     + (f"\n\nNote: {r['note']}" if r.get("note") else ""))
             st.markdown("**Proposed reply:**")
             st.info(rec["proposed_reply"])
@@ -376,7 +393,7 @@ def page_dashboards():
         k[1].metric("5% sample: checked", f"{len(checked)} of {len(sampled)}")
         k[2].metric("Sample error rate", f"{wrong / len(checked):.0%}" if checked else "-", f"n = {len(checked)}", delta_color="off")
         if revs and st.session_state.get("role"):
-            st.dataframe(pd.DataFrame(revs)[["created_at", "ticket_id", "role", "reviewer", "decision", "note"]],
+            st.dataframe(review_table(revs, ("created_at", "ticket_id", "role", "reviewer", "decision", "note")),
                          hide_index=True, width="stretch")
         elif revs:
             st.caption("Log in as a reviewer to see individual decisions and notes.")
