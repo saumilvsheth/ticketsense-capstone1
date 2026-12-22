@@ -122,7 +122,7 @@ def page_chat():
         st.info("Typed messages need live mode (TS_LLM_MODE=live), which is off in this simulation. "
                 "A typed message will most likely be answered with the holding reply and sent to the analyst.")
     sent = st.session_state.get("chat_count", 0)
-    st.caption(f"{max(0, settings.chat_session_cap - sent)} of {settings.chat_session_cap} demo messages left in this visit.")
+    left_note = st.empty()                       # filled after a send is counted, so the number is current
     if st.button("Send", type="primary", disabled=not text.strip()):
         decision = chat_allowed(store, settings, sent)
         if not decision.ok:
@@ -132,6 +132,8 @@ def page_chat():
             with st.spinner("Checking the order and verifying the reply..."):
                 rec = process_ticket(text, llm, store, settings, source="replay" if not live else "live")
             st.session_state["last_rec"] = rec
+    sent = st.session_state.get("chat_count", 0)
+    left_note.caption(f"{max(0, settings.chat_session_cap - sent)} of {settings.chat_session_cap} demo messages left in this visit.")
     rec = st.session_state.get("last_rec")
     if rec:
         st.chat_message("user").write(rec["text"])
