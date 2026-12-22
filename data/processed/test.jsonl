@@ -1,0 +1,60 @@
+{"ticket_id": "TEST-01", "text": "want asistance canceling order KRT-903904", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "TEST-02", "text": "want assistance canceling order KRT-826161", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "TEST-03", "text": "I would like to cancel purchase KRT-223449, I need help", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "TEST-04", "text": "I purchased some damn product, help me cancel order KRT-679437", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "TEST-05", "text": "how can I modify order KRT-414851?", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "TEST-06", "text": "want help adding an item to order KRT-501434", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "TEST-07", "text": "how to delete an article from order KRT-189044", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "TEST-08", "text": "I need assistance to modify purchase KRT-987463", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "TEST-09", "text": "where can i eanr a few of ur item", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "TEST-10", "text": "i want assistance earning several products", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "TEST-11", "text": "I have to acquire some of your article, how to do it?", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "TEST-12", "text": "I don't know what to do to shop some of your article", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "TEST-13", "text": "I try to seethe status of purchase KRT-454704", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "TEST-14", "text": "I want help to see the fucking ETA of the order KRT-349213", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "TEST-15", "text": "help me to check the current status of order KRT-153247", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "TEST-16", "text": "I would like to locate purchase KRT-903904", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "TEST-17", "text": "I need to check in what cases can I request refunds, help me", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "TEST-18", "text": "need to check how long the goddamn refunds take help me", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "TEST-19", "text": "i have to check in what situatins can i ask to be reimbursed", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "TEST-20", "text": "want assistance seeing in what cases can I request a refund", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "TEST-21", "text": "how to ge compensations of my money?", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "TEST-22", "text": "whzt do i need to do to ask for reimbursements of money", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "TEST-23", "text": "where to ask for a rebate of my money", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "TEST-24", "text": "how do I obtain a rebate of money?", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "TEST-25", "text": "I need assistance checking my compensation status", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "TEST-26", "text": "help to check the current status of the compensation", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "TEST-27", "text": "I expect a rebate of ₹7,499, was it processed already", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "TEST-28", "text": "I am waitig for a damn reimbursement of ₹7,499", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "TEST-29", "text": "I have issues updating the address", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "TEST-30", "text": "I need assistance editing the address", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "TEST-31", "text": "I submitted a wrong address, edit it", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "TEST-32", "text": "can you help me updating my shipping address?", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "TEST-33", "text": "what do I have to do to set another shipping address up?", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "TEST-34", "text": "i try to submit my delivery address", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "TEST-35", "text": "what do i have to do to submit my shipping  address", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "TEST-36", "text": "can huelp me setting the secondary delivery address up", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "TEST-37", "text": "need assistance seeing what shipping methods I have", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "TEST-38", "text": "could I place a damn order from Bangladesh?", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "TEST-39", "text": "I want assistance seeing the options for shipping", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "TEST-40", "text": "I do not know what I have to do to see the shipping options", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "TEST-41", "text": "can uhelp me check how soon can i epect the delivery", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "TEST-42", "text": "I want to check when will my product arrive", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "TEST-43", "text": "will you show me how soon canh I expect my parcel?", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "TEST-44", "text": "how to see how long it takes for my package to arrive?", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "TEST-45", "text": "can i see the early termination fees", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "TEST-46", "text": "I have to check the early exit charge, help me", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "TEST-47", "text": "i do not know how i can see the early exit charges", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "TEST-48", "text": "I do not know what to do to see the termination charge", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "TEST-49", "text": "want help recovering the pass of my profile", "intent": "OTHER", "category": "OTHER", "bitext_intent": "recover_password"}
+{"ticket_id": "TEST-50", "text": "I want assistance creating a gold account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "create_account"}
+{"ticket_id": "TEST-51", "text": "I don't know what I have to do to remove the Standard account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "delete_account"}
+{"ticket_id": "TEST-52", "text": "I would like to recover the key of my user account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "recover_password"}
+{"ticket_id": "TEST-53", "text": "assistance to give a quick look at bill #00108", "intent": "OTHER", "category": "OTHER", "bitext_intent": "check_invoice"}
+{"ticket_id": "TEST-54", "text": "seeing bill #12588", "intent": "OTHER", "category": "OTHER", "bitext_intent": "check_invoice"}
+{"ticket_id": "TEST-55", "text": "help to report issues with an sign-up", "intent": "OTHER", "category": "OTHER", "bitext_intent": "registration_problems"}
+{"ticket_id": "TEST-56", "text": "I need help to see at what time I can reach customer service", "intent": "OTHER", "category": "OTHER", "bitext_intent": "contact_customer_service"}
+{"ticket_id": "TEST-57", "text": "where to report sign-up problems?", "intent": "OTHER", "category": "OTHER", "bitext_intent": "registration_problems"}
+{"ticket_id": "TEST-58", "text": "how do I restore the PIN code of my user account?", "intent": "OTHER", "category": "OTHER", "bitext_intent": "recover_password"}
+{"ticket_id": "TEST-59", "text": "I don't know what I haveto do to speak with customer service", "intent": "OTHER", "category": "OTHER", "bitext_intent": "contact_customer_service"}
+{"ticket_id": "TEST-60", "text": "i dont know what i need to do to get the bill #85632", "intent": "OTHER", "category": "OTHER", "bitext_intent": "get_invoice"}

@@ -1,0 +1,46 @@
+# Render blueprint: the Streamlit app (public link) and the FastAPI service.
+# Secrets are set in the Render dashboard, never here.
+services:
+  - type: web
+    name: ticketsense-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: TS_LLM_MODE
+        value: replay
+      - key: ANALYST_PASSWORD
+        sync: false
+      - key: MANAGER_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false
+  - type: web
+    name: ticketsense-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn ticketsense.api:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: TS_LLM_MODE
+        value: replay
+      - key: TS_API_KEY
+        generateValue: true
+      - key: ANALYST_PASSWORD
+        sync: false
+      - key: MANAGER_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false

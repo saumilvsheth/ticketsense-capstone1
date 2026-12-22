@@ -1,0 +1,13 @@
+# secrets and local state
+.env
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+data/ticketsense.db
+data/raw/
+.ipynb_checkpoints/
+ticketsense.egg-info/
+.claude/

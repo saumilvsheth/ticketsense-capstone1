@@ -1,0 +1,266 @@
+{
+ "run_id": "sim-20261222-173901",
+ "mode": "live",
+ "classifier": [
+  {
+   "model": "openai/gpt-oss-20b",
+   "version": "v1-zero",
+   "n": 30,
+   "correct": 28,
+   "accuracy": 0.9333333333333333,
+   "invalid_rate": 0.0,
+   "answered": 30,
+   "tokens_per_ticket": 480.6333333333333,
+   "cost_per_1k": 0.08961166666666667,
+   "p50_ms": 521.5,
+   "p95_ms": 3389.2,
+   "recall": {
+    "cancel_order": 1.0,
+    "change_order": 1.0,
+    "place_order": 1.0,
+    "track_order": 1.0,
+    "check_refund_policy": 1.0,
+    "get_refund": 0.5,
+    "track_refund": 1.0,
+    "change_shipping_address": 1.0,
+    "set_up_shipping_address": 1.0,
+    "delivery_options": 1.0,
+    "delivery_period": 0.5,
+    "check_cancellation_fee": 1.0,
+    "OTHER": 1.0
+   },
+   "per_category": {
+    "ORDER": 1.0,
+    "REFUND": 0.8333333333333334,
+    "SHIPPING": 1.0,
+    "DELIVERY": 0.75,
+    "CANCEL": 1.0,
+    "OTHER": 1.0
+   },
+   "split": "DEV"
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "version": "v2-fewshot",
+   "n": 30,
+   "correct": 28,
+   "accuracy": 0.9333333333333333,
+   "invalid_rate": 0.0,
+   "answered": 30,
+   "tokens_per_ticket": 696.2666666666667,
+   "cost_per_1k": 0.1258196666666667,
+   "p50_ms": 486.9,
+   "p95_ms": 1280.9,
+   "recall": {
+    "cancel_order": 1.0,
+    "change_order": 1.0,
+    "place_order": 1.0,
+    "track_order": 1.0,
+    "check_refund_policy": 1.0,
+    "get_refund": 0.5,
+    "track_refund": 1.0,
+    "change_shipping_address": 1.0,
+    "set_up_shipping_address": 1.0,
+    "delivery_options": 1.0,
+    "delivery_period": 0.5,
+    "check_cancellation_fee": 1.0,
+    "OTHER": 1.0
+   },
+   "per_category": {
+    "ORDER": 1.0,
+    "REFUND": 0.8333333333333334,
+    "SHIPPING": 1.0,
+    "DELIVERY": 0.75,
+    "CANCEL": 1.0,
+    "OTHER": 1.0
+   },
+   "split": "DEV"
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "version": "v3-cot",
+   "n": 30,
+   "correct": 28,
+   "accuracy": 0.9333333333333333,
+   "invalid_rate": 0.0,
+   "answered": 30,
+   "tokens_per_ticket": 516.1666666666666,
+   "cost_per_1k": 0.09822366666666667,
+   "p50_ms": 503.8,
+   "p95_ms": 1025.2,
+   "recall": {
+    "cancel_order": 1.0,
+    "change_order": 1.0,
+    "place_order": 1.0,
+    "track_order": 1.0,
+    "check_refund_policy": 1.0,
+    "get_refund": 0.5,
+    "track_refund": 1.0,
+    "change_shipping_address": 1.0,
+    "set_up_shipping_address": 1.0,
+    "delivery_options": 1.0,
+    "delivery_period": 0.5,
+    "check_cancellation_fee": 1.0,
+    "OTHER": 1.0
+   },
+   "per_category": {
+    "ORDER": 1.0,
+    "REFUND": 0.8333333333333334,
+    "SHIPPING": 1.0,
+    "DELIVERY": 0.75,
+    "CANCEL": 1.0,
+    "OTHER": 1.0
+   },
+   "split": "DEV"
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "version": "v1-zero",
+   "n": 60,
+   "correct": 50,
+   "accuracy": 0.8333333333333334,
+   "invalid_rate": 0.0,
+   "answered": 60,
+   "tokens_per_ticket": 482.0833333333333,
+   "cost_per_1k": 0.08996266666666668,
+   "p50_ms": 500.1,
+   "p95_ms": 677.1,
+   "recall": {
+    "cancel_order": 1.0,
+    "change_order": 1.0,
+    "place_order": 0.75,
+    "track_order": 1.0,
+    "check_refund_policy": 0.75,
+    "get_refund": 1.0,
+    "track_refund": 0.25,
+    "change_shipping_address": 1.0,
+    "set_up_shipping_address": 1.0,
+    "delivery_options": 0.75,
+    "delivery_period": 0.0,
+    "check_cancellation_fee": 1.0,
+    "OTHER": 1.0
+   },
+   "per_category": {
+    "ORDER": 0.9375,
+    "REFUND": 0.6666666666666666,
+    "SHIPPING": 1.0,
+    "DELIVERY": 0.375,
+    "CANCEL": 1.0,
+    "OTHER": 1.0
+   },
+   "split": "TEST"
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "version": "v1-zero",
+   "n": 60,
+   "correct": 54,
+   "accuracy": 0.9,
+   "invalid_rate": 0.0,
+   "answered": 60,
+   "tokens_per_ticket": 490.8666666666667,
+   "cost_per_1k": 0.18134066666666665,
+   "p50_ms": 571.6,
+   "p95_ms": 892.0,
+   "recall": {
+    "cancel_order": 1.0,
+    "change_order": 1.0,
+    "place_order": 0.75,
+    "track_order": 1.0,
+    "check_refund_policy": 0.75,
+    "get_refund": 1.0,
+    "track_refund": 1.0,
+    "change_shipping_address": 1.0,
+    "set_up_shipping_address": 1.0,
+    "delivery_options": 0.75,
+    "delivery_period": 0.25,
+    "check_cancellation_fee": 1.0,
+    "OTHER": 1.0
+   },
+   "per_category": {
+    "ORDER": 0.9375,
+    "REFUND": 0.9166666666666666,
+    "SHIPPING": 1.0,
+    "DELIVERY": 0.5,
+    "CANCEL": 1.0,
+    "OTHER": 1.0
+   },
+   "split": "TEST"
+  }
+ ],
+ "agent": {
+  "n": 32,
+  "intent_accuracy": 0.96875,
+  "action_accuracy": 0.90625,
+  "unverified_sent": 0,
+  "policy_violations": 0,
+  "proposals_breaking_policy_caught": 0,
+  "auto_sent": 15,
+  "to_analyst": 17,
+  "money_tickets": 12,
+  "verify_failed": 0,
+  "judge_fail": 6,
+  "sampled_for_check": 3,
+  "tokens": 106241,
+  "cost_usd": 0.05259256,
+  "judge_cost_usd": 0.0222696,
+  "cost_per_1k_without_judge": 0.9475924999999998,
+  "cost_per_1k_with_judge": 1.6435175,
+  "p50_ms": 1500.9,
+  "p95_ms": 3119.7,
+  "llm_calls": 121,
+  "replayed_calls": 64
+ },
+ "judge_calibration": {
+  "bad_replies": 10,
+  "good_replies": 21,
+  "judge_unavailable": 0,
+  "code_catch_rate": 0.6,
+  "judge_catch_rate": 1.0,
+  "combined_catch_rate": 1.0,
+  "judge_false_alarm_rate": 0.09523809523809523,
+  "by_kind": {
+   "wrong amount": {
+    "n": 2,
+    "code": 2,
+    "judge": 2,
+    "either": 2
+   },
+   "invented date": {
+    "n": 2,
+    "code": 2,
+    "judge": 2,
+    "either": 2
+   },
+   "false status": {
+    "n": 2,
+    "code": 2,
+    "judge": 2,
+    "either": 2
+   },
+   "unsupported promise": {
+    "n": 2,
+    "code": 0,
+    "judge": 2,
+    "either": 2
+   },
+   "does not answer": {
+    "n": 2,
+    "code": 0,
+    "judge": 2,
+    "either": 2
+   }
+  }
+ },
+ "traffic": null,
+ "usage": {
+  "calls": 341,
+  "live_calls": 67,
+  "replayed_calls": 274,
+  "live_tokens": {
+   "openai/gpt-oss-20b": 0,
+   "openai/gpt-oss-120b": 15373,
+   "qwen/qwen3.8-27b": 28635
+  }
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+ "messages": {
+  "rows": 26872,
+  "missing": {
+   "instruction": 0,
+   "intent": 0,
+   "category": 0,
+   "flags": 0
+  },
+  "blank": {
+   "instruction": 0,
+   "intent": 0,
+   "category": 0,
+   "flags": 0
+  },
+  "duplicates_after_normalising": 2598,
+  "unique_texts": 24274,
+  "texts_with_conflicting_labels": 0,
+  "intents": {
+   "check_invoice": 1000,
+   "complaint": 1000,
+   "contact_customer_service": 1000,
+   "edit_account": 1000,
+   "switch_account": 1000,
+   "check_payment_methods": 999,
+   "contact_human_agent": 999,
+   "delivery_period": 999,
+   "get_invoice": 999,
+   "newsletter_subscription": 999,
+   "payment_issue": 999,
+   "registration_problems": 999,
+   "cancel_order": 998,
+   "place_order": 998,
+   "track_refund": 998,
+   "change_order": 997,
+   "check_refund_policy": 997,
+   "create_account": 997,
+   "get_refund": 997,
+   "review": 997,
+   "set_up_shipping_address": 997,
+   "delete_account": 995,
+   "delivery_options": 995,
+   "recover_password": 995,
+   "track_order": 995,
+   "change_shipping_address": 973,
+   "check_cancellation_fee": 950
+  },
+  "words": {
+   "min": 1,
+   "median": 9.0,
+   "max": 16,
+   "histogram": {
+    "1": 5,
+    "2": 99,
+    "3": 437,
+    "4": 1025,
+    "5": 1427,
+    "6": 2671,
+    "7": 3195,
+    "8": 3975,
+    "9": 3794,
+    "10": 3349,
+    "11": 2751,
+    "12": 2075,
+    "13": 1364,
+    "14": 514,
+    "15": 177,
+    "16": 14
+   }
+  },
+  "rows_with_placeholders": 6670,
+  "placeholders": {
+   "{{Order Number}}": 2907,
+   "{{Account Type}}": 1011,
+   "{{Person Name}}": 887,
+   "{{Account Category}}": 822,
+   "{{Refund Amount}}": 624,
+   "{{Currency Symbol}}": 372,
+   "{{Delivery City}}": 234,
+   "{{Delivery Country}}": 177,
+   "{{Invoice Number}}": 8
+  },
+  "language_flags": {
+   "basic syntax": 26872,
+   "very short": 24115,
+   "colloquial": 8968,
+   "interrogative": 7839,
+   "typos / noise": 5286,
+   "morphological variation": 4920,
+   "complex": 2646,
+   "keyword": 2227,
+   "abbreviations": 1882,
+   "polite": 1329,
+   "offensive": 1288,
+   "N": 463,
+   "S": 417,
+   "V": 77
+  }
+ },
+ "orders": {
+  "orders": 148,
+  "by_status": {
+   "delivered": 64,
+   "shipped": 24,
+   "packed": 18,
+   "placed": 22,
+   "cancelled": 20
+  },
+  "empty_fields_by_status": {
+   "ship_date": {
+    "packed": 18,
+    "placed": 22,
+    "cancelled": 20
+   },
+   "delivery_date": {
+    "shipped": 24,
+    "packed": 18,
+    "placed": 22,
+    "cancelled": 20
+   },
+   "eta": {
+    "cancelled": 20
+   },
+   "courier": {
+    "packed": 18,
+    "placed": 22,
+    "cancelled": 20
+   },
+   "tracking_id": {
+    "packed": 18,
+    "placed": 22,
+    "cancelled": 20
+   },
+   "refund": {
+    "delivered": 46,
+    "shipped": 24,
+    "packed": 18,
+    "placed": 22
+   }
+  },
+  "unexpected_missing_tracking": [],
+  "over_5000": 26,
+  "delivered_days_ago": {
+   "0": 3,
+   "1": 3,
+   "2": 5,
+   "3": 4,
+   "4": 5,
+   "5": 7,
+   "6": 4,
+   "7": 7,
+   "8": 4,
+   "9": 1,
+   "11": 1,
+   "14": 2,
+   "16": 1,
+   "17": 1,
+   "19": 2,
+   "20": 1,
+   "22": 2,
+   "24": 1,
+   "28": 2,
+   "30": 2,
+   "35": 1,
+   "36": 2,
+   "38": 1,
+   "39": 1,
+   "40": 1
+  }
+ },
+ "rejected_rows": [],
+ "pipeline_log": [
+  {
+   "step": "load",
+   "rows_in": null,
+   "rows_out": 26872
+  },
+  {
+   "step": "profile",
+   "rows_in": 26872,
+   "rows_out": 26872
+  },
+  {
+   "step": "validate",
+   "rows_in": 26872,
+   "rows_out": 26872,
+   "rejected": 0
+  },
+  {
+   "step": "reserve",
+   "rows_in": 26872,
+   "rows_out": 26872,
+   "sample": 20,
+   "agent_set": 32,
+   "reserved_texts": 52
+  },
+  {
+   "step": "clean + map",
+   "rows_in": 26872,
+   "rows_out": 24222,
+   "dropped_reserved_or_their_duplicates": 77,
+   "dropped_duplicates": 2573,
+   "per_label": {
+    "cancel_order": 427,
+    "change_order": 855,
+    "place_order": 991,
+    "track_order": 774,
+    "check_refund_policy": 973,
+    "get_refund": 902,
+    "track_refund": 683,
+    "change_shipping_address": 960,
+    "set_up_shipping_address": 989,
+    "delivery_options": 654,
+    "delivery_period": 989,
+    "check_cancellation_fee": 940,
+    "OTHER": 14085
+   }
+  },
+  {
+   "step": "split",
+   "rows_in": 24222,
+   "rows_out": 120,
+   "DEV": 30,
+   "TEST": 60,
+   "POOL": 30
+  },
+  {
+   "step": "check",
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "labels_after_mapping": {
+  "cancel_order": 998,
+  "change_order": 997,
+  "change_shipping_address": 973,
+  "check_cancellation_fee": 950,
+  "OTHER": 14978,
+  "check_refund_policy": 997,
+  "delivery_options": 995,
+  "delivery_period": 999,
+  "get_refund": 997,
+  "place_order": 998,
+  "set_up_shipping_address": 997,
+  "track_order": 995,
+  "track_refund": 998
+ },
+ "split_label_counts": {
+  "DEV": {
+   "cancel_order": 2,
+   "change_order": 2,
+   "place_order": 2,
+   "track_order": 2,
+   "check_refund_policy": 2,
+   "get_refund": 2,
+   "track_refund": 2,
+   "change_shipping_address": 2,
+   "set_up_shipping_address": 2,
+   "delivery_options": 2,
+   "delivery_period": 2,
+   "check_cancellation_fee": 2,
+   "OTHER": 6
+  },
+  "TEST": {
+   "cancel_order": 4,
+   "change_order": 4,
+   "place_order": 4,
+   "track_order": 4,
+   "check_refund_policy": 4,
+   "get_refund": 4,
+   "track_refund": 4,
+   "change_shipping_address": 4,
+   "set_up_shipping_address": 4,
+   "delivery_options": 4,
+   "delivery_period": 4,
+   "check_cancellation_fee": 4,
+   "OTHER": 12
+  },
+  "POOL": {
+   "cancel_order": 2,
+   "change_order": 2,
+   "place_order": 2,
+   "track_order": 2,
+   "check_refund_policy": 2,
+   "get_refund": 2,
+   "track_refund": 2,
+   "change_shipping_address": 2,
+   "set_up_shipping_address": 2,
+   "delivery_options": 2,
+   "delivery_period": 2,
+   "check_cancellation_fee": 2,
+   "OTHER": 6
+  }
+ }
+}

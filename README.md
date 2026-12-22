@@ -1,0 +1,116 @@
+# TicketSense: a verified LLM order desk for Kartly
+
+Capstone 1, AI Forward Deployed Engineering (IIT Delhi × Varsity). Two deliverables:
+
+1. **`TicketSense.ipynb`**: the graded notebook (all 12 tasks, every success criterion met).
+2. **A production-style app** built on the notebook's tested logic: FastAPI service, Streamlit app with a customer
+   chat, a two-role human review queue, decision records and dashboards. It runs as a **simulation**: it replays
+   real saved model answers, so it costs nothing and gives the same results every time.
+
+> The golden rule: never share unverified information or break policy. If unsure, a person takes over.
+
+## How a ticket flows
+
+```
+message → input guardrails → classify (gpt-oss-120b) → agent on a sandbox copy of the orders
+        → verify (code: grounding, action, policy, form) → judge (Qwen, only when risky)
+        → route: send automatically | analyst | analyst recommends, manager approves
+        → apply any cancellation or refund to the real records, once → decision record + trace
+```
+
+| Layer | What it does | Where |
+|---|---|---|
+| Guardrails | Length limits, prompt-injection detection, personal-data masking, several order IDs → person | `ticketsense/guardrails.py` |
+| Classifier | Versioned prompts, strict Pydantic contract, invalid answer → person | `ticketsense/classifier.py` |
+| Agent | JSON ReAct loop, six tools, step limit; changes are proposals on a sandbox | `ticketsense/agent.py` |
+| Verification | Every ID, amount and date cited to a tool field; status words checked; actions checked against what ran; policy rules in code | `ticketsense/verify.py` |
+| LLM judge | A different model family checks wording, promises and whether the question was answered. It can escalate, never approve | `ticketsense/judge.py` |
+| Human review | Analyst: failed or uncertain tickets, 5% sample of automatic replies. Manager: final say on anything that moves money. Edited replies are verified again | `ticketsense/pipeline.py`, app |
+| Observability | One decision record per ticket (steps, citations, checks, tokens, cost, latency); one JSON log line per request without ticket text; optional Langfuse traces | `ticketsense/store.py`, `ticketsense/tracing.py` |
+| Evaluation | Classifier, agent, end-to-end routing and a judge test with deliberately damaged replies | `ticketsense/simulate.py` |
+| Data pipeline | Load, profile, validate, clean, map, split (reproduces the notebook's sets exactly), check | `ticketsense/data_pipeline.py` |
+
+## Results
+
+From the simulation run `sim-20261222-173901` (full output in `results/runs/`). 341 model calls: 274 replayed
+from saved answers, 67 new calls on Groq's free plan.
+
+| Success criterion | Target | Result |
+|---|---|---|
+| Intent accuracy on TEST (gpt-oss-120b, zero-shot prompt) | ≥ 0.85 | **0.900** (54/60) |
+| Agent action accuracy, 32 tickets, full pipeline including classification | ≥ 0.80 | **0.906** (29/32) |
+| Unverified facts sent to customers (independent audit) | 0 | **0** |
+| Policy violations | 0 | **0** |
+| Cost per 1,000 tickets, classifier | both models | $0.090 (20b) · $0.181 (120b) |
+| Tests (stand-in models) | all pass | **34/34** |
+
+**Verification layers, tested on replies damaged on purpose** (10 damaged, 21 verified originals):
+
+| Damage | Code checks caught | LLM judge caught |
+|---|---|---|
+| Wrong amount | 2/2 | 2/2 |
+| Invented date | 2/2 | 2/2 |
+| False status ("has been delivered", "credited") | 2/2 | 2/2 |
+| Unsupported promise | 0/2 | 2/2 |
+| Does not answer the question | 0/2 | 2/2 |
+
+Code catches every wrong fact; the judge catches what code cannot see. The judge also flagged 2 of 21 good replies
+(about 10% false alarms), which only costs a human review.
+
+**Accuracy against cost.** Few-shot and reasoning-first prompts cost 40% and 9% more than zero-shot on DEV with no
+accuracy gain. Running the judge on every agent reply raised the cost from $0.95 to $1.64 per 1,000 agent tickets
+(list prices), so in live use it runs only on risky replies (money, cancellations, returns, low confidence).
+
+**Routing of the 32 agent tickets:** 15 sent automatically after passing every check, 17 held for a person:
+8 only because money was involved, 6 flagged by the judge (3 of them also escalated by the agent), 2 escalated by
+the agent, 1 classified as OTHER. All 12 money tickets need the manager's approval. The 3 wrong actions (A14, A30,
+A31) all erred on the safe side: the system escalated instead of answering. 3 automatic replies were picked for
+the 5% sample check.
+
+## Run it locally
+
+```bash
+uv venv --python 3.12 .venv && source .venv/bin/activate
+uv pip install -e ".[dev]"
+cp .env.example .env            # then fill in the values you need
+python -m ticketsense.data_pipeline        # builds data/processed and reports/data_quality.json
+python -m ticketsense.simulate             # replay only: zero API calls
+streamlit run app/streamlit_app.py         # the app
+uvicorn ticketsense.api:create_app --factory --reload   # the API, docs at http://127.0.0.1:8000/docs
+pytest                                     # stand-in models only: free and repeatable
+```
+
+`python -m ticketsense.simulate --live` makes new Groq calls for anything not saved yet (free plan: 100 requests a
+day per model). Typed messages in the app need `TS_LLM_MODE=live`.
+
+## Deploy (public link)
+
+`render.yaml` defines two free Render services: the Streamlit app and the API. Connect the GitHub repository in
+Render (New › Blueprint), then set `ANALYST_PASSWORD` and `MANAGER_PASSWORD` (12+ characters) in the dashboard.
+Render generates the API's `TS_API_KEY`; copy it from the dashboard to call the API. On first start the
+app rebuilds its database from `data/replay_cache.json`, so no API key is needed for the simulation. Render's free
+disk is wiped on restart; set `DATABASE_URL` to a free Neon Postgres database to keep reviewer decisions.
+
+## Security on the public link
+
+| Risk | Protection |
+|---|---|
+| Using up the Groq key | The deployed app replays saved answers; no Groq key is set online |
+| Secrets in GitHub | `.env`, the database and the answer cache are git-ignored; passwords live in Render's settings |
+| Reading other tickets or reviewer notes | The Tickets page and reviewer decisions need a reviewer login |
+| Guessing reviewer passwords | Passwords must be at least 12 characters; 5 wrong tries block a session; 10 wrong tries in 15 minutes pause that role's logins for everyone |
+| Flooding the chat and the review queue | 10 messages per visit and 60 per hour across all visitors |
+| Open API | `POST /tickets` and `/metrics` need `X-API-Key` (off if `TS_API_KEY` is unset); 30 requests a minute per client (429 with Retry-After) |
+| Prompt injection | Flagged messages go to a person; policy is enforced in code; changes run only after approval |
+| Personal data | Phone numbers, emails, card numbers and UPI IDs are masked before storage and tracing; ticket text is never logged |
+
+Known limits for real use: customers are not identified (anyone can ask about any mock order), reviewer passwords are
+shared per role rather than personal accounts, and the API rate limit is kept in memory (it resets on restart and
+does not span several instances).
+
+## Honest limits
+
+- Evaluation sets are small (60 TEST, 32 agent tickets, a handful of damaged replies), so rates are rough.
+- The judge test uses replies damaged by code with known answers, not human labels.
+- Prices are Groq list prices; the free plan itself costs $0.
+- TEST was not used to write any prompt; few-shot examples come only from POOL.

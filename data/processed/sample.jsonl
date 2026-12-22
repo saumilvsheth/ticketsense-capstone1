@@ -1,0 +1,20 @@
+{"text": "how can i see the early exit charge", "intent": "check_cancellation_fee", "raw": "how can i see the early exit charge", "ticket_id": "S01", "category": "CANCEL"}
+{"text": "I need help seeing in what cases can I ask to be reimbursed", "intent": "check_refund_policy", "raw": "I need help seeing in what cases can I ask to be reimbursed", "ticket_id": "S02", "category": "REFUND"}
+{"text": "I am trying to check how soon can I expect the damn shipment", "intent": "delivery_period", "raw": "I am trying to check how soon can I expect the damn shipment", "ticket_id": "S03", "category": "DELIVERY"}
+{"text": "what do I have to do to demand reimbursements of my money?", "intent": "get_refund", "raw": "what do I have to do to demand reimbursements of my money?", "ticket_id": "S04", "category": "REFUND"}
+{"text": "I don't know what I have to do to update my delivery address", "intent": "change_shipping_address", "raw": "I don't know what I have to do to update my delivery address", "ticket_id": "S05", "category": "SHIPPING"}
+{"text": "i do not know what to do to reset my profile pass", "intent": "OTHER", "raw": "i do not know what to do to reset my profile pass", "ticket_id": "S06", "category": "OTHER"}
+{"text": "check the available payment options", "intent": "OTHER", "raw": "check the available payment options", "ticket_id": "S07", "category": "OTHER"}
+{"text": "I want to know if there are any updates on my compensation", "intent": "track_refund", "raw": "I want to know if there are any updates on my compensation", "ticket_id": "S08", "category": "REFUND"}
+{"text": "edit order KRT-856623", "intent": "change_order", "raw": "edit order {{Order Number}}", "ticket_id": "S09", "category": "ORDER"}
+{"text": "wann open a premium account how can i do it", "intent": "OTHER", "raw": "wann open a premium account how can i do it", "ticket_id": "S10", "category": "OTHER"}
+{"text": "help unsubscribing to the corporate newsletter", "intent": "OTHER", "raw": "help unsubscribing to the corporate newsletter", "ticket_id": "S11", "category": "OTHER"}
+{"text": "I want to earn some of your item, will you help me?", "intent": "place_order", "raw": "I want to earn some of your item, will you help me?", "ticket_id": "S12", "category": "ORDER"}
+{"text": "whre do I inform of problems with sign-up?", "intent": "OTHER", "raw": "whre do I inform of problems with sign-up?", "ticket_id": "S13", "category": "OTHER"}
+{"text": "want assistance seeing the ETA of purchase KRT-948527", "intent": "track_order", "raw": "want assistance seeing the ETA of purchase {{Order Number}}", "ticket_id": "S14", "category": "ORDER"}
+{"text": "i have to check what shipment options uoffer", "intent": "delivery_options", "raw": "i have to check what shipment options uoffer", "ticket_id": "S15", "category": "DELIVERY"}
+{"text": "i need assistance canceling order KRT-510711", "intent": "cancel_order", "raw": "i need assistance canceling order {{Order Number}}", "ticket_id": "S16", "category": "ORDER"}
+{"text": "get invoices", "intent": "OTHER", "raw": "get invoices", "ticket_id": "S17", "category": "OTHER"}
+{"text": "canceling platinum account", "intent": "OTHER", "raw": "canceling platinum account", "ticket_id": "S18", "category": "OTHER"}
+{"text": "I cannot submit another shipping address", "intent": "set_up_shipping_address", "raw": "I cannot submit another shipping address", "ticket_id": "S19", "category": "SHIPPING"}
+{"text": "how could i notify of an error with online payment", "intent": "OTHER", "raw": "how could i notify of an error with online payment", "ticket_id": "S20", "category": "OTHER"}

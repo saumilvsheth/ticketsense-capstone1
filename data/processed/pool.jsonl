@@ -1,0 +1,30 @@
+{"ticket_id": "POOL-01", "text": "I have a problem with cancelling purchase KRT-248804", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "POOL-02", "text": "question about canceling a bloody purchase", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "POOL-03", "text": "swap several articles of order KRT-439014", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "POOL-04", "text": "i cannot change several items of order KRT-938487", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "POOL-05", "text": "I want assistance to acquire several  of your product", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "POOL-06", "text": "I don't know hwat to do to earn several items", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "POOL-07", "text": "can you help me seeing the ETA of purchase KRT-237346?", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "POOL-08", "text": "I want to see order KRT-510711 status, I need help", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "POOL-09", "text": "help me seeing ur refund policy", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "POOL-10", "text": "can I check in which situations can I request a refund?", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "POOL-11", "text": "I do not know how to get refunds of my money", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "POOL-12", "text": "I'm trying to demand a rebate of my money", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "POOL-13", "text": "i do not know what to do to check the restitution status", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "POOL-14", "text": "I need help to see the current status of the refund", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "POOL-15", "text": "the deliuvery address changed", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "POOL-16", "text": "I need help trying to hcange the bloody delivery address", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "POOL-17", "text": "can you help me submit a different delivery address?", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "POOL-18", "text": "need to subit my new shipping address will uhelp me", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "POOL-19", "text": "I need assistance to see what delivery methods are there", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "POOL-20", "text": "I want to see what shipping options I have, how to do it?", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "POOL-21", "text": "I do not know how to see how soon can I expect the product", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "POOL-22", "text": "assistance to check hw soon can i expect the order", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "POOL-23", "text": "I don't know how I can see the cancellation penalty", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "POOL-24", "text": "I don't know how to check the early exit charge", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "POOL-25", "text": "seeing accepted payment modalities", "intent": "OTHER", "category": "OTHER", "bitext_intent": "check_payment_methods"}
+{"ticket_id": "POOL-26", "text": "opdn gold account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "create_account"}
+{"ticket_id": "POOL-27", "text": "can you help me make a customer claim against your company?", "intent": "OTHER", "category": "OTHER", "bitext_intent": "complaint"}
+{"ticket_id": "POOL-28", "text": "where to subscribe to the newsletter ?", "intent": "OTHER", "category": "OTHER", "bitext_intent": "newsletter_subscription"}
+{"ticket_id": "POOL-29", "text": "could you help me editing my fucking account?", "intent": "OTHER", "category": "OTHER", "bitext_intent": "edit_account"}
+{"ticket_id": "POOL-30", "text": "correcting information on freemium account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "edit_account"}

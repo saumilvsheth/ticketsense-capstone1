@@ -1,0 +1,30 @@
+{"ticket_id": "DEV-01", "text": "I ordered some items, need help cancelling the last purchase", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "DEV-02", "text": "canmcel order KRT-627403", "intent": "cancel_order", "category": "ORDER", "bitext_intent": "cancel_order"}
+{"ticket_id": "DEV-03", "text": "how could I switch some products of order KRT-189044?", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "DEV-04", "text": "wanna switch some articles of order KRT-856623 help me", "intent": "change_order", "category": "ORDER", "bitext_intent": "change_order"}
+{"ticket_id": "DEV-05", "text": "help to purchase something", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "DEV-06", "text": "how do I order a product?", "intent": "place_order", "category": "ORDER", "bitext_intent": "place_order"}
+{"ticket_id": "DEV-07", "text": "I want to locate order KRT-455540, could I get some help?", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "DEV-08", "text": "i need help to see purchase KRT-476656 status", "intent": "track_order", "category": "ORDER", "bitext_intent": "track_order"}
+{"ticket_id": "DEV-09", "text": "need help to see in what cases can I ask for reimbursements", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "DEV-10", "text": "I do not know how to see your money back guarantee", "intent": "check_refund_policy", "category": "REFUND", "bitext_intent": "check_refund_policy"}
+{"ticket_id": "DEV-11", "text": "want hep receiving a refund of my money", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "DEV-12", "text": "when will i obtain my rdbate of money", "intent": "get_refund", "category": "REFUND", "bitext_intent": "get_refund"}
+{"ticket_id": "DEV-13", "text": "how do I see the current status of the refund?", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "DEV-14", "text": "I try to know if there are any updates on my restitution", "intent": "track_refund", "category": "REFUND", "bitext_intent": "track_refund"}
+{"ticket_id": "DEV-15", "text": "what do I need to do to update the shipping address?", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "DEV-16", "text": "i have an issue trying to correct the shipping address", "intent": "change_shipping_address", "category": "SHIPPING", "bitext_intent": "change_shipping_address"}
+{"ticket_id": "DEV-17", "text": "can you help me set another delivery address up?", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "DEV-18", "text": "assistance setting my new shipping address up", "intent": "set_up_shipping_address", "category": "SHIPPING", "bitext_intent": "set_up_shipping_address"}
+{"ticket_id": "DEV-19", "text": "I try to check what shipping methods I can choose", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "DEV-20", "text": "assistance seeing what shipment methods you offer", "intent": "delivery_options", "category": "DELIVERY", "bitext_intent": "delivery_options"}
+{"ticket_id": "DEV-21", "text": "show me how long it takes for the product to arrive", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "DEV-22", "text": "how do i see when will my purchase arrive", "intent": "delivery_period", "category": "DELIVERY", "bitext_intent": "delivery_period"}
+{"ticket_id": "DEV-23", "text": "can you help me to check the early termination charge ?", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "DEV-24", "text": "want help seeing thecancellation fees", "intent": "check_cancellation_fee", "category": "CANCEL", "bitext_intent": "check_cancellation_fee"}
+{"ticket_id": "DEV-25", "text": "help me listing the payment methods", "intent": "OTHER", "category": "OTHER", "bitext_intent": "check_payment_methods"}
+{"ticket_id": "DEV-26", "text": "assistance to notify of issues with a sign-up", "intent": "OTHER", "category": "OTHER", "bitext_intent": "registration_problems"}
+{"ticket_id": "DEV-27", "text": "how can I check the payment modalities?", "intent": "OTHER", "category": "OTHER", "bitext_intent": "check_payment_methods"}
+{"ticket_id": "DEV-28", "text": "I don't know how I could delete my standard account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "delete_account"}
+{"ticket_id": "DEV-29", "text": "you aren't helpful at all, assistance to talk to somebody", "intent": "OTHER", "category": "OTHER", "bitext_intent": "contact_human_agent"}
+{"ticket_id": "DEV-30", "text": "change info on Kartly Plus account", "intent": "OTHER", "category": "OTHER", "bitext_intent": "edit_account"}
