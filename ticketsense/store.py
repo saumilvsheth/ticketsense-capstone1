@@ -99,6 +99,12 @@ class Store:
         with self.engine.connect() as c:
             return {r.order_id: canonical(r.data) for r in c.execute(select(orders_t))}
 
+    def order(self, order_id: str) -> dict | None:
+        """The current record of one order (after any approved change)."""
+        with self.engine.connect() as c:
+            r = c.execute(select(orders_t).where(orders_t.c.order_id == order_id)).first()
+            return canonical(r.data) if r else None
+
     def apply_action(self, ticket_id: str) -> str:
         """Carry out an approved CANCEL_ORDER or START_REFUND on the real records, exactly once."""
         with self.engine.begin() as c:

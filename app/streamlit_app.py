@@ -56,15 +56,39 @@ STATUS_LABEL = {"sent": "✅ Sent automatically", "pending_analyst": "🟡 Waiti
 
 
 # --- decision record ----------------------------------------------------------------------------------------
-def render_record(rec, reviews=None):
-    """Why the system did what it did, built from what it actually did (not from the model's own story)."""
+MONEY_ACTIONS = ("CANCEL_ORDER", "START_REFUND")
+
+
+def order_change_line(ticket):
+    """Whether an approved cancellation or refund was actually written to the order records."""
+    if ticket.get("action") not in MONEY_ACTIONS or not ticket.get("order_id"):
+        return None
+    if ticket.get("executed"):
+        return f"✅ Applied to order {ticket['order_id']} after approval"
+    if ticket["status"] == "closed":
+        return f"⛔ Not applied: the reviewer rejected it, so order {ticket['order_id']} is unchanged"
+    return f"⏸️ Not applied yet: order {ticket['order_id']} changes only after the manager approves"
+
+
+def render_record(rec, reviews=None, ticket=None):
+    """Why the system did what it did, built from what it actually did (not from the model's own story).
+    `ticket` is the live database row: its status and order change are current, while `rec` is the record
+    written when the ticket arrived."""
     c = rec["classification"]
     cols = st.columns(4)
     cols[0].metric("Intent", rec["intent"], c["confidence"] + " confidence", delta_color="off")
     cols[1].metric("Action", rec["action"])
     cols[2].metric("Tokens", f"{rec['totals']['tokens']:,}")
     cols[3].metric("Cost", f"${rec['totals']['cost_usd']:.5f}")
-    st.markdown(f"**Status:** {STATUS_LABEL.get(rec['status'], rec['status'])}")
+    status = ticket["status"] if ticket else rec["status"]
+    st.markdown(f"**Status:** {STATUS_LABEL.get(status, status)}")
+    change = order_change_line(ticket) if ticket else None
+    if change:
+        st.markdown(f"**Order change:** {change}")
+        current = store.order(ticket["order_id"])
+        if current:
+            with st.expander(f"Order {ticket['order_id']} as it is now"):
+                st.json(current)
 
     st.markdown("**Why, step by step**")
     for line in rec["explanation"]:
@@ -177,6 +201,9 @@ def page_review():
     role = st.radio("I am the", ["analyst", "manager"], horizontal=True)
     if not login(role):
         return
+    flash = st.session_state.pop("flash", None)
+    if flash:
+        getattr(st, flash[0])(flash[1])
     name = st.text_input("Your name (recorded with each decision)", value=role.title())
     queue = store.queue(role)
     st.caption(f"{len(queue)} ticket(s) waiting. Analysts handle failed or uncertain tickets and recommend on money "
@@ -188,16 +215,24 @@ def page_review():
         with st.expander(f"{t['ticket_id']} · {rec['intent']} → {rec['action']} {tag}"):
             st.markdown(f"> {rec['text']}")
             st.markdown("**Why it is here:** " + ("; ".join(rec["routing_reasons"]) or "random quality check"))
+            history = store.reviews(t["ticket_id"])
+            recs = [r for r in history if r["role"] == "analyst" and r["decision"].startswith("recommend_")]
+            if role == "manager" and recs:
+                r = recs[-1]
+                verdict = "approve" if r["decision"] == "recommend_approve" else "reject"
+                box = st.success if verdict == "approve" else st.warning
+                box(f"**Analyst recommends: {verdict}** ({r['reviewer']}, {str(r['created_at'])[:16]})"
+                    + (f"\n\nNote: {r['note']}" if r.get("note") else ""))
             st.markdown("**Proposed reply:**")
             st.info(rec["proposed_reply"])
             if t.get("queue") == "sample":
                 st.markdown("**Reply already sent:** " + (t["reply_sent"] or ""))
                 c1, c2 = st.columns(2)
                 if c1.button("Correct", key=f"sc-{t['ticket_id']}"):
-                    st.success(review(store, settings, t["ticket_id"], role, name, "sample_correct"))
+                    st.session_state["flash"] = ("success", f"{t['ticket_id']}: " + review(store, settings, t["ticket_id"], role, name, "sample_correct"))
                     st.rerun()
                 if c2.button("Incorrect", key=f"si-{t['ticket_id']}"):
-                    st.warning(review(store, settings, t["ticket_id"], role, name, "sample_incorrect"))
+                    st.session_state["flash"] = ("warning", f"{t['ticket_id']}: " + review(store, settings, t["ticket_id"], role, name, "sample_incorrect"))
                     st.rerun()
             else:
                 default = "" if rec["proposed_reply"] == HOLDING_REPLY else rec["proposed_reply"]
@@ -213,11 +248,13 @@ def page_review():
                 for col, (label, decision) in zip(cols, options.items()):
                     if col.button(label, key=f"{decision}-{t['ticket_id']}"):
                         try:
-                            st.success(review(store, settings, t["ticket_id"], role, name, decision, reply, note))
+                            outcome = review(store, settings, t["ticket_id"], role, name, decision, reply, note)
+                            kind = "warning" if "not done" in outcome or "reject" in outcome else "success"
+                            st.session_state["flash"] = (kind, f"{t['ticket_id']}: {outcome}")
                             st.rerun()
                         except ValueError as err:
                             st.error(str(err))
-            render_record(rec, store.reviews(t["ticket_id"]))
+            render_record(rec, history, t)
 
 
 def page_tickets():
@@ -238,7 +275,7 @@ def page_tickets():
         t = store.ticket(pick)
         st.markdown(f"> {t['record']['text']}")
         st.markdown("**Reply sent:** " + (t["reply_sent"] or ""))
-        render_record(t["record"], store.reviews(pick))
+        render_record(t["record"], store.reviews(pick), t)
 
 
 def page_dashboards():

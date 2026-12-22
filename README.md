@@ -62,8 +62,9 @@ accuracy gain. Running the judge on every agent reply raised the cost from $0.95
 (list prices), so in live use it runs only on risky replies (money, cancellations, returns, low confidence).
 
 **Routing of the 32 agent tickets:** 15 sent automatically after passing every check, 17 held for a person:
-8 only because money was involved, 6 flagged by the judge (3 of them also escalated by the agent), 2 escalated by
-the agent, 1 classified as OTHER. All 12 money tickets need the manager's approval. The 3 wrong actions (A14, A30,
+8 only because money was involved, 5 failed by the judge (3 of them also escalated by the agent), 1 held because
+the judge call itself errored (A17: Groq rejected the request, and an unavailable judge counts as a fail),
+2 escalated by the agent, 1 classified as OTHER. All 12 money tickets need the manager's approval. The 3 wrong actions (A14, A30,
 A31) all erred on the safe side: the system escalated instead of answering. 3 automatic replies were picked for
 the 5% sample check.
 
