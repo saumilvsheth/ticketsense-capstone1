@@ -87,6 +87,8 @@ day per model). Typed messages in the app need `TS_LLM_MODE=live`.
 
 `render.yaml` defines two free Render services: the Streamlit app and the API. Connect the GitHub repository in
 Render (New › Blueprint), then set `ANALYST_PASSWORD` and `MANAGER_PASSWORD` (12+ characters) in the dashboard.
+The services are `ticketsense-sv-app` (public link: https://ticketsense-sv-app.onrender.com) and
+`ticketsense-sv-api` (https://ticketsense-sv-api.onrender.com).
 Render generates the API's `TS_API_KEY`; copy it from the dashboard to call the API. On first start the
 app rebuilds its database from `data/replay_cache.json`, so no API key is needed for the simulation. Render's free
 disk is wiped on restart; set `DATABASE_URL` to a free Neon Postgres database to keep reviewer decisions.

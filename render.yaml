@@ -2,7 +2,7 @@
 # Secrets are set in the Render dashboard, never here.
 services:
   - type: web
-    name: ticketsense-app
+    name: ticketsense-sv-app
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -25,7 +25,7 @@ services:
       - key: LANGFUSE_HOST
         sync: false
   - type: web
-    name: ticketsense-api
+    name: ticketsense-sv-api
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
