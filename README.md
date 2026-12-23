@@ -9,6 +9,37 @@ Capstone 1, AI Forward Deployed Engineering (IIT Delhi × Varsity). Two delivera
 
 > The golden rule: never share unverified information or break policy. If unsure, a person takes over.
 
+## See it working
+
+**Live app:** https://ticketsense-sv-app.onrender.com (chat, dashboards and data are open to everyone; the review pages
+need a reviewer login). It runs on a free server that sleeps when idle, so **the first visit can take several minutes**
+while it wakes up and rebuilds its data. The screenshots below were taken on the live app on 23 December 2026. All
+customers and orders are made up.
+
+**1. Customer chat.** An order question is answered automatically because every check passed, with the reasons shown.
+
+![Customer chat: a verified reply and the reasons for it](docs/images/1-customer-chat.jpg)
+
+**2. Decision record.** For a refund request: each check, the source of every fact in the reply, and the judge's verdict.
+
+![Decision record: checks, citations and the judge's verdict](docs/images/2-decision-record.jpg)
+
+**3. Analyst queue.** Tickets that are uncertain, failed a check or involve money wait for a person.
+
+![Analyst review queue with 20 tickets waiting](docs/images/3-analyst-queue.jpg)
+
+**4. Manager approval.** The manager sees the analyst's recommendation and makes the final decision on money.
+
+![Manager view with the analyst's recommendation](docs/images/4-manager-approval.jpg)
+
+**5. Refund applied.** The order changes only after the manager approves.
+
+![Order record showing the refund as processing](docs/images/5-refund-applied.jpg)
+
+**6. Dashboards.** Accuracy, safety, cost and speed, measured on the evaluation sets.
+
+![Dashboards: accuracy against targets](docs/images/6-dashboards.jpg)
+
 ## How a ticket flows
 
 ```
