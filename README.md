@@ -32,8 +32,8 @@ message → input guardrails → classify (gpt-oss-120b) → agent on a sandbox 
 
 ## Results
 
-From the simulation run `sim-20261222-173901` (full output in `results/runs/`). 341 model calls: 274 replayed
-from saved answers, 67 new calls on Groq's free plan.
+From the simulation run `sim-20261223-171217` (full output in `results/runs/`): 342 model calls, all replayed from
+saved answers. It repeats the live run `sim-20261222-173901` with one new answer, the judge's retry on ticket A17.
 
 | Success criterion | Target | Result |
 |---|---|---|
@@ -42,9 +42,9 @@ from saved answers, 67 new calls on Groq's free plan.
 | Unverified facts sent to customers (independent audit) | 0 | **0** |
 | Policy violations | 0 | **0** |
 | Cost per 1,000 tickets, classifier | both models | $0.090 (20b) · $0.181 (120b) |
-| Tests (stand-in models) | all pass | **34/34** |
+| Tests (stand-in models) | all pass | **50/50** |
 
-**Verification layers, tested on replies damaged on purpose** (10 damaged, 21 verified originals):
+**Verification layers, tested on replies damaged on purpose** (10 damaged, 22 verified originals):
 
 | Damage | Code checks caught | LLM judge caught |
 |---|---|---|
@@ -54,19 +54,26 @@ from saved answers, 67 new calls on Groq's free plan.
 | Unsupported promise | 0/2 | 2/2 |
 | Does not answer the question | 0/2 | 2/2 |
 
-Code catches every wrong fact; the judge catches what code cannot see. The judge also flagged 2 of 21 good replies
-(about 10% false alarms), which only costs a human review.
+Code catches every wrong fact; the judge catches what code cannot see. The judge also flagged 2 of 22 good replies
+(about 9% false alarms), which only costs a human review.
 
 **Accuracy against cost.** Few-shot and reasoning-first prompts cost 40% and 9% more than zero-shot on DEV with no
-accuracy gain. Running the judge on every agent reply raised the cost from $0.95 to $1.64 per 1,000 agent tickets
+accuracy gain. Running the judge on every agent reply raised the cost from $0.95 to $1.67 per 1,000 agent tickets
 (list prices), so in live use it runs only on risky replies (money, cancellations, returns, low confidence).
 
 **Routing of the 32 agent tickets:** 15 sent automatically after passing every check, 17 held for a person:
-8 only because money was involved, 5 failed by the judge (3 of them also escalated by the agent), 1 held because
-the judge call itself errored (A17: Groq rejected the request, and an unavailable judge counts as a fail),
-2 escalated by the agent, 1 classified as OTHER. All 12 money tickets need the manager's approval. The 3 wrong actions (A14, A30,
+9 only because money was involved, 5 failed by the judge (3 of them also escalated by the agent), 2 escalated by
+the agent, 1 classified as OTHER. All 12 money tickets need the manager's approval. The 3 wrong actions (A14, A30,
 A31) all erred on the safe side: the system escalated instead of answering. 3 automatic replies were picked for
 the 5% sample check.
+
+**When the judge's answer is cut off.** In the first live run the judge call on A17 failed, so the ticket was held as
+a judge fail. The order was delivered exactly 7 days earlier, and the judge argued with itself about the 7-day limit
+until it hit the 400-token cap; Groq then rejected the unfinished JSON (`json_validate_failed`). The judge now retries
+once with a short-answer instruction that also states that day 7 is inside the window, and it passes A17. If the retry
+fails too, the ticket still goes to a person and the error code is saved in its record. The retry was written after
+seeing A17, so that pass is a fix confirmed, not independent evidence of judge accuracy. The tokens used by a rejected
+call are not reported by Groq's error, so they are missing from the cost figures.
 
 ## Run it locally
 

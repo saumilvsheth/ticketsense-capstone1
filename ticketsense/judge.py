@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .config import JUDGE
 from .kartly import POLICY_TEXT, TODAY
+from .llm import CacheMiss
 
 JUDGE_RULES = f"""\
 # Role
@@ -42,6 +43,18 @@ JSON only, with exactly these keys:
 {POLICY_TEXT}"""
 
 
+# Added only when the first answer was cut off. On a borderline case the judge can argue with itself inside "issues"
+# until it runs out of tokens, and Groq then rejects the unfinished JSON (400, json_validate_failed). A separate retry
+# leaves the first request unchanged, so saved answers still match.
+SHORT_ANSWER = """\
+
+Your last answer was too long and was cut off. Answer again, briefly:
+- at most 3 issues, each at most 15 words
+- conclusions only: do not think out loud inside the JSON
+- "within 7 days" includes day 7: a days_since_delivery of 7 is inside the window, 8 is outside"""
+CUT_OFF = "json_validate_failed"
+
+
 class Verdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
     verdict: Literal["pass", "fail"]
@@ -56,16 +69,37 @@ def judge_messages(ticket_text, observations, action, reply):
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=1)}]
 
 
+def short_judge_messages(ticket_text, observations, action, reply):
+    system, user = judge_messages(ticket_text, observations, action, reply)
+    return [system, {**user, "content": user["content"] + "\n" + SHORT_ANSWER}]
+
+
+def error_code(err) -> str:
+    """The provider's short code only. Its full message can quote the ticket, so it is not kept."""
+    return str(getattr(err, "code", None) or "")
+
+
 def run_judge(ticket_text, observations, action, reply, call, model=JUDGE) -> dict:
     """Returns {"verdict", "confidence", "issues", "reasoning", "escalate", "decided_by", tokens...}."""
     out = {"verdict": "fail", "confidence": "low", "issues": [], "reasoning": "", "escalate": True,
            "decided_by": "", "model": model, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 0.0,
-           "cost_usd": 0.0, "replayed": False}
+           "cost_usd": 0.0, "replayed": False,
+           "retried": False, "error_code": ""}
+    ticket = (ticket_text, observations, action, reply)
     try:
-        reply_ = call(judge_messages(ticket_text, observations, action, reply), model, max_tokens=400, call_id="judge")
+        try:
+            reply_ = call(judge_messages(*ticket), model, max_tokens=400, call_id="judge")
+        except Exception as err:
+            # In replay mode a cut-off first answer was never saved, so look for the saved retry instead.
+            if error_code(err) != CUT_OFF and not isinstance(err, CacheMiss):
+                raise
+            reply_ = call(short_judge_messages(*ticket), model, max_tokens=400, call_id="judge-retry")
+            out["retried"] = True
     except Exception as err:
+        code = error_code(err)
+        out["error_code"] = code
         out["decided_by"] = f"fallback: {type(err).__name__}"
-        out["issues"] = ["judge unavailable"]
+        out["issues"] = [f"judge unavailable ({code})" if code else "judge unavailable"]
         return out
     for key in ("prompt_tokens", "completion_tokens", "latency_ms", "cost_usd"):
         out[key] = reply_.get(key, 0)
