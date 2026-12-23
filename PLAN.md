@@ -4,7 +4,7 @@ Draft for approval, updated 20 December 2026. Due 23 December 2026. The notebook
 
 ## 1. Deliverables
 
-1. **Graded notebook:** `TicketSense.ipynb`, all 12 tasks with live outputs. Results: intent accuracy 0.900, agent action accuracy 0.938, zero unverified facts, zero policy violations, 5 of 5 API tests.
+1. **Graded notebook:** `TicketSense_Assignment.ipynb`, all 12 tasks with live outputs. Results: intent accuracy 0.900, agent action accuracy 0.938, zero unverified facts, zero policy violations, 5 of 5 API tests.
 2. **Production app:** FastAPI backend, Streamlit interface, Postgres, Langfuse tracing, on a public link.
 
 The notebook comes first. If time runs short, the production app loses features; the notebook does not.

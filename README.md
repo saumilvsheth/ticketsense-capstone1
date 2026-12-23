@@ -2,7 +2,7 @@
 
 Capstone 1, AI Forward Deployed Engineering (IIT Delhi × Varsity). Two deliverables:
 
-1. **`TicketSense.ipynb`**: the graded notebook (all 12 tasks, every success criterion met).
+1. **`TicketSense_Assignment.ipynb`**: the graded notebook (all 12 tasks, every success criterion met).
 2. **A production-style app** built on the notebook's tested logic: FastAPI service, Streamlit app with a customer
    chat, a two-role human review queue, decision records and dashboards. It runs as a **simulation**: it replays
    real saved model answers, so it costs nothing and gives the same results every time.
