@@ -21,7 +21,7 @@ customers and orders are made up.
 A refund request goes from the customer to the analyst to the manager, then the dashboards.
 The player starts muted: click its speaker icon to hear the narration.
 
-https://github.com/user-attachments/assets/3417b5f6-f1ca-40da-a13d-2b06f66648ef
+https://github.com/user-attachments/assets/95d6dede-7493-458e-b43d-91987dc5fbed
 
 **1. Customer chat.** An order question is answered automatically because every check passed, with the reasons shown.
 
