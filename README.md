@@ -16,6 +16,11 @@ need a reviewer login). It runs on a free server that sleeps when idle, so **the
 while it wakes up and rebuilds its data. The screenshots below were taken on the live app on 23 December 2026. All
 customers and orders are made up.
 
+**Demo video (83 seconds, with sound):** a refund request goes from the customer to the analyst to the manager, then the
+dashboards. Click the picture to open it.
+
+[![Watch the demo video](docs/images/4-manager-approval.jpg)](docs/demo.mp4)
+
 **1. Customer chat.** An order question is answered automatically because every check passed, with the reasons shown.
 
 ![Customer chat: a verified reply and the reasons for it](docs/images/1-customer-chat.jpg)
