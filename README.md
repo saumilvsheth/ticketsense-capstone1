@@ -162,3 +162,20 @@ does not span several instances).
 - The judge test uses replies damaged by code with known answers, not human labels.
 - Prices are Groq list prices; the free plan itself costs $0.
 - TEST was not used to write any prompt; few-shot examples come only from POOL.
+
+## Next: shadow testing before go-live
+
+Before real customers get replies, the plan is to run the pipeline in **shadow mode** on new tickets: it decides
+what it *would* do, nothing is sent and no order changes, and a person checks each result. Going live needs every
+item on a go-live checklist (at least 100 reviewed tickets, accuracy ≥ 85%, 0 unverified facts, reviewer agreement
+≥ 90%). The full plan, with the staged rollout and rollback rules, is in [`docs/ROLLOUT.md`](docs/ROLLOUT.md).
+
+> **These four screens are a design mock-up of the shadow desk, not the live app. Every number and ticket in them
+> is sample data, not a result.** The real results are in [Results](#results) above.
+
+| | |
+|---|---|
+| **1. Overview.** Key figures and the go-live checklist, counting Production prompt tickets only. | **2. Run shadow test.** Draw new tickets, see each label against the true label and the action it would take. |
+| ![Shadow desk mock-up: overview tiles and go-live checklist](docs/images/rollout/1-overview.jpg) | ![Shadow desk mock-up: running a shadow test](docs/images/rollout/2-run.jpg) |
+| **3. Review queue.** The draft reply (not sent), verify problems and tool calls; the reviewer agrees or corrects the label. | **4. Results.** Accuracy by category, mix-ups, why a person was needed and prompt versions side by side. |
+| ![Shadow desk mock-up: review queue with a disagreement being recorded](docs/images/rollout/3-review.jpg) | ![Shadow desk mock-up: results by category](docs/images/rollout/4-results.jpg) |
