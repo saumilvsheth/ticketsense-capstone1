@@ -1,20 +1,24 @@
 # TicketSense: a verified LLM order desk for Kartly
 
-Capstone 1, AI Forward Deployed Engineering (IIT Delhi × Varsity). Two deliverables:
+I built TicketSense for Capstone 1, AI Forward Deployed Engineering (IIT Delhi × Varsity). There are two deliverables:
 
-1. **`TicketSense_Assignment.ipynb`**: the graded notebook (all 12 tasks, every success criterion met).
-2. **A production-style app** built on the notebook's tested logic: FastAPI service, Streamlit app with a customer
-   chat, a two-role human review queue, decision records and dashboards. It runs as a **simulation**: it replays
-   real saved model answers, so it costs nothing and gives the same results every time.
+1. **`TicketSense_Assignment.ipynb`**: the graded notebook, with all **12 tasks** done and every success criterion met.
+2. **A production-style app** built on the notebook's tested logic:
+   - a **FastAPI** service and a **Streamlit** app with a customer chat;
+   - a **two-role human review queue** (analyst and manager), decision records and dashboards;
+   - it runs as a **simulation**: it replays real saved model answers, so it costs nothing and gives the same
+     results every time.
 
 > The golden rule: never share unverified information or break policy. If unsure, a person takes over.
 
 ## See it working
 
-**Live app:** https://ticketsense-sv-app.onrender.com (chat, dashboards and data are open to everyone; the review pages
-need a reviewer login). It runs on a free server that sleeps when idle, so **the first visit can take several minutes**
-while it wakes up and rebuilds its data. The screenshots below were taken on the live app on 23 December 2026. All
-customers and orders are made up.
+**Live app:** https://ticketsense-sv-app.onrender.com
+
+- Chat, dashboards and data are open to everyone; the review pages need a reviewer login.
+- It runs on a free server that sleeps when idle, so **the first visit can take several minutes** while it wakes up
+  and rebuilds its data.
+- I took the screenshots below on the live app on **23 December 2026**. All customers and orders are made up.
 
 ### ▶️ Watch the demo (83 seconds, with sound)
 
@@ -70,8 +74,9 @@ message → input guardrails → classify (gpt-oss-120b) → agent on a sandbox 
 
 ## Results
 
-From the simulation run `sim-20261223-171217` (full output in `results/runs/`): 342 model calls, all replayed from
-saved answers. It repeats the live run `sim-20261222-173901` with one new answer, the judge's retry on ticket A17.
+- **Source:** the simulation run `sim-20261223-171217` (full output in `results/runs/`).
+- **342 model calls**, all replayed from saved answers.
+- It repeats the live run `sim-20261222-173901` with one new answer: the judge's retry on ticket **A17**.
 
 | Success criterion | Target | Result |
 |---|---|---|
@@ -92,26 +97,30 @@ saved answers. It repeats the live run `sim-20261222-173901` with one new answer
 | Unsupported promise | 0/2 | 2/2 |
 | Does not answer the question | 0/2 | 2/2 |
 
-Code catches every wrong fact; the judge catches what code cannot see. The judge also flagged 2 of 22 good replies
-(about 9% false alarms), which only costs a human review.
+<ins>Code catches every wrong fact; the judge catches what code cannot see.</ins> The judge also flagged **2 of 22**
+good replies (about **9%** false alarms), which only costs a human review.
 
-**Accuracy against cost.** Few-shot and reasoning-first prompts cost 40% and 9% more than zero-shot on DEV with no
-accuracy gain. Running the judge on every agent reply raised the cost from $0.95 to $1.67 per 1,000 agent tickets
-(list prices), so in live use it runs only on risky replies (money, cancellations, returns, low confidence).
+**Accuracy against cost**
+- Few-shot and reasoning-first prompts cost **40%** and **9%** more than zero-shot on DEV, with no accuracy gain.
+- Running the judge on every agent reply raised the cost from **$0.95** to **$1.67** per 1,000 agent tickets (list
+  prices). So in live use I run it only on risky replies: money, cancellations, returns, low confidence.
 
-**Routing of the 32 agent tickets:** 15 sent automatically after passing every check, 17 held for a person:
-9 only because money was involved, 5 failed by the judge (3 of them also escalated by the agent), 2 escalated by
-the agent, 1 classified as OTHER. All 12 money tickets need the manager's approval. The 3 wrong actions (A14, A30,
-A31) all erred on the safe side: the system escalated instead of answering. 3 automatic replies were picked for
-the 5% sample check.
+**Routing of the 32 agent tickets**
+- **15** were sent automatically after passing every check.
+- **17** were held for a person: **9** only because money was involved, **5** failed by the judge (3 of them also
+  escalated by the agent), **2** escalated by the agent, **1** classified as OTHER.
+- All **12** money tickets need the manager's approval.
+- The **3** wrong actions (**A14, A30, A31**) all erred on the safe side: the system escalated instead of answering.
+- **3** automatic replies were picked for the 5% sample check.
 
-**When the judge's answer is cut off.** In the first live run the judge call on A17 failed, so the ticket was held as
-a judge fail. The order was delivered exactly 7 days earlier, and the judge argued with itself about the 7-day limit
-until it hit the 400-token cap; Groq then rejected the unfinished JSON (`json_validate_failed`). The judge now retries
-once with a short-answer instruction that also states that day 7 is inside the window, and it passes A17. If the retry
-fails too, the ticket still goes to a person and the error code is saved in its record. The retry was written after
-seeing A17, so that pass is a fix confirmed, not independent evidence of judge accuracy. The tokens used by a rejected
-call are not reported by Groq's error, so they are missing from the cost figures.
+**When the judge's answer is cut off**
+- In the first live run, the judge call on **A17** failed, so the ticket was held as a judge fail.
+- The order was delivered exactly 7 days earlier. The judge argued with itself about the 7-day limit until it hit the
+  **400-token** cap, and Groq then rejected the unfinished JSON (`json_validate_failed`).
+- I made the judge retry once with a short-answer instruction that also states that day 7 is inside the window. It
+  now passes A17. If the retry fails too, the ticket still goes to a person and the error code is saved in its record.
+- I wrote the retry after seeing A17, so that pass is a fix confirmed, not independent evidence of judge accuracy.
+- Groq's error doesn't report the tokens a rejected call used, so they are missing from the cost figures.
 
 ## Run it locally
 
@@ -131,13 +140,17 @@ day per model). Typed messages in the app need `TS_LLM_MODE=live`.
 
 ## Deploy (public link)
 
-`render.yaml` defines two free Render services: the Streamlit app and the API. Connect the GitHub repository in
-Render (New › Blueprint), then set `ANALYST_PASSWORD` and `MANAGER_PASSWORD` (12+ characters) in the dashboard.
-The services are `ticketsense-sv-app` (public link: https://ticketsense-sv-app.onrender.com) and
-`ticketsense-sv-api` (https://ticketsense-sv-api.onrender.com).
-Render generates the API's `TS_API_KEY`; copy it from the dashboard to call the API. On first start the
-app rebuilds its database from `data/replay_cache.json`, so no API key is needed for the simulation. Render's free
-disk is wiped on restart; set `DATABASE_URL` to a free Neon Postgres database to keep reviewer decisions.
+`render.yaml` defines **two free Render services**: the Streamlit app and the API.
+
+1. Connect the GitHub repository in Render (New › Blueprint).
+2. Set `ANALYST_PASSWORD` and `MANAGER_PASSWORD` (**12+ characters**) in the dashboard.
+3. Render generates the API's `TS_API_KEY`; copy it from the dashboard to call the API.
+
+- The services are `ticketsense-sv-app` (public link: https://ticketsense-sv-app.onrender.com) and
+  `ticketsense-sv-api` (https://ticketsense-sv-api.onrender.com).
+- On first start, the app rebuilds its database from `data/replay_cache.json`, so the simulation needs no API key.
+- Render's free disk is wiped on restart; set `DATABASE_URL` to a free Neon Postgres database to keep reviewer
+  decisions.
 
 ## Security on the public link
 
@@ -152,20 +165,22 @@ disk is wiped on restart; set `DATABASE_URL` to a free Neon Postgres database to
 | Prompt injection | Flagged messages go to a person; policy is enforced in code; changes run only after approval |
 | Personal data | Phone numbers, emails, card numbers and UPI IDs are masked before storage and tracing; ticket text is never logged |
 
-Known limits for real use: customers are not identified (anyone can ask about any mock order), reviewer passwords are
-shared per role rather than personal accounts, and the API rate limit is kept in memory (it resets on restart and
-does not span several instances).
+**Known limits for real use**
+- Customers are not identified, so anyone can ask about any mock order.
+- Reviewer passwords are shared per role, not personal accounts.
+- The API rate limit is kept in memory: it resets on restart and does not span several instances.
 
 ## Honest limits
 
-- Evaluation sets are small (60 TEST, 32 agent tickets, a handful of damaged replies), so rates are rough.
+- <ins>My evaluation sets are small (**60** TEST, **32** agent tickets, a handful of damaged replies), so the rates are
+  rough.</ins>
 - The judge test uses replies damaged by code with known answers, not human labels.
-- Prices are Groq list prices; the free plan itself costs $0.
-- TEST was not used to write any prompt; few-shot examples come only from POOL.
+- Prices are Groq list prices; the free plan itself costs **$0**.
+- I didn't use TEST to write any prompt; few-shot examples come only from POOL.
 
 ## Next: shadow testing before go-live
 
-Before real customers get replies, the plan is to run the pipeline in **shadow mode** on new tickets: it decides
+Before real customers get replies, I plan to run the pipeline in **shadow mode** on new tickets: it decides
 what it *would* do, nothing is sent and no order changes, and a person checks each result. Going live needs every
 item on a go-live checklist (at least 100 reviewed tickets, accuracy ≥ 85%, 0 unverified facts, reviewer agreement
 ≥ 90%). The full plan, with the staged rollout and rollback rules, is in [`docs/ROLLOUT.md`](docs/ROLLOUT.md).

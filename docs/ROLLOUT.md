@@ -1,10 +1,10 @@
 # Pre-production rollout plan: shadow testing, then a staged go-live
 
-The deployed app replays saved model answers, so it shows how the system behaves on the evaluation sets. Before any
-real customer gets a reply, the system must prove itself on tickets it has never seen. This plan describes how.
-
-The screens in the README are a **design mock-up** of the shadow desk described here, with sample data. It is planned
-work, not built yet.
+- My deployed app replays saved model answers, so it shows how the system behaves on the evaluation sets.
+- <ins>Before any real customer gets a reply, I want the system to prove itself on tickets it has never seen.</ins>
+  This plan describes how I'd do that.
+- The screens in the README are a **design mock-up** of the shadow desk described here, with sample data. It is
+  planned work, not built yet.
 
 ## 1. Shadow mode: decide, but never send
 

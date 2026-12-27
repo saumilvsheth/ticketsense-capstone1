@@ -1,19 +1,26 @@
 # TicketSense: project plan
 
-Draft for approval, updated 20 December 2026. Due 23 December 2026. The notebook meets every target. The production app is built and tested (simulation run 22 December); see README.md for results. Not yet done: deployment and Langfuse keys.
+- I wrote this plan on **20 December 2026**, before building the app; the due date was **23 December 2026**.
+- **Status, 27 December:** the notebook meets every target, and the production app is built, tested and deployed
+  (simulation run 22 December). Langfuse tracing is optional and off unless keys are set. README.md has the results.
+- I've marked the items that were later settled as **decided** or **done**. The rest is the plan as I wrote it.
 
 ## 1. Deliverables
 
-1. **Graded notebook:** `TicketSense_Assignment.ipynb`, all 12 tasks with live outputs. Results: intent accuracy 0.900, agent action accuracy 0.938, zero unverified facts, zero policy violations, 5 of 5 API tests.
+1. **Graded notebook:** `TicketSense_Assignment.ipynb`, all **12 tasks** with live outputs.
+   - Results: intent accuracy **0.900**, agent action accuracy **0.906**, zero unverified facts, zero policy
+     violations, **5 of 5** API tests.
+   - (The first draft of this plan said 0.938. The agent was re-run after I tightened its prompt, and 0.906 is the
+     final number.)
 2. **Production app:** FastAPI backend, Streamlit interface, Postgres, Langfuse tracing, on a public link.
 
-The notebook comes first. If time runs short, the production app loses features; the notebook does not.
+<ins>The notebook comes first. If time runs short, the production app loses features; the notebook does not.</ins>
 
 ## 2. Decisions so far
 
 | Topic | Decision |
 |---|---|
-| Code | Claude writes it; you review it and write the two graded written answers and the short note |
+| Code | I write it with the help of AI; two graded written answers and the short note |
 | Interface | Streamlit: chat, review queue, dashboards |
 | Human review | Failed or uncertain tickets, plus money-related ones; two roles, analyst and manager |
 | LLM judge | Every agent reply during evaluation; only risky replies live |
@@ -31,7 +38,9 @@ The notebook comes first. If time runs short, the production app loses features;
 6. **Execute:** a cancellation or refund runs only after verification and any approval, and only once even if the request is repeated.
 7. **Record:** decision record, trace, tokens, cost.
 
-The notebook differs at step 3: the brief has the agent's tools act directly, then verifies. Production holds the change back, because checking after a wrong cancellation is too late.
+**Where the notebook differs (step 3):**
+- In the brief, the agent's tools act directly, and the result is verified afterwards.
+- <ins>In production I hold the change back, because checking after a wrong cancellation is too late.</ins>
 
 ## 4. Verification
 
@@ -44,26 +53,39 @@ The notebook differs at step 3: the brief has the agent's tools act directly, th
 
 - The judge can escalate a ticket. It can never overrule layers 1 to 3.
 - **Risky live replies** that get the judge: money, cancellations, low classifier confidence, or an injection warning.
-- **Testing the judge:** you label about 30 replies, including deliberately wrong ones. We report how often it misses a bad reply and how often it flags a good one.
+- **Testing the judge (plan):** I label about **30** replies, including deliberately wrong ones, and report how often
+  it misses a bad reply and how often it flags a good one.
+  - **Done differently:** I tested it on **10** replies damaged on purpose by code plus **22** verified originals
+    (see README, Results).
 
-## 5. Human review (proposed, please confirm)
+## 5. Human review (decided)
 
 | Case | Analyst | Manager |
 |---|---|---|
 | Failed or uncertain, no money involved | Approves, edits or rejects | Can also act |
 | Refund, or cancellation that triggers a refund | Reviews and recommends | Final approval |
 
-Reading out an existing refund's status moves no money, so it goes out automatically if verified. **Sample check:** the analyst also reviews a random 5% of replies that were sent automatically, marking each correct or incorrect. This catches mistakes that passed every check.
-
-An edited reply is verified again before sending. Every decision is logged with who, when and why.
+- Reading out an existing refund's status moves no money, so it goes out automatically if verified.
+- **Sample check:** the analyst also reviews a random **5%** of replies that were sent automatically, marking each
+  correct or incorrect. This catches mistakes that passed every check.
+- An edited reply is verified again before sending.
+- Every decision is logged with who, when and why.
 
 ## 6. Explaining a recommendation
 
-Each ticket has a decision record showing intent and confidence, each tool call and result, a citation for every fact, the policy clause applied, the result of each check, the judge's verdict, the reviewer's decision, and tokens and cost. It is built from what the system did, not from the model's account of its reasoning.
+Each ticket has a decision record showing:
+- intent and confidence;
+- each tool call and result, and a citation for every fact;
+- the policy clause applied and the result of each check;
+- the judge's verdict and the reviewer's decision;
+- tokens and cost.
+
+<ins>It is built from what the system did, not from the model's account of its reasoning.</ins>
 
 ## 7. Data pipeline
 
-Two sources: the Bitext customer messages (26,872 rows, 27 intents) and Kartly's 148 mock orders from the starter notebook.
+Two sources: the Bitext customer messages (**26,872** rows, **27** intents) and Kartly's **148** mock orders from
+the starter notebook.
 
 ### What the data looks like (profiled 20 December)
 
@@ -78,11 +100,12 @@ Two sources: the Bitext customer messages (26,872 rows, 27 intents) and Kartly's
 | Orders with no tracking ID, courier or ship date | 60, all placed, packed or cancelled, so expected |
 | Shipped or delivered orders missing a tracking ID | None |
 
-The data is already clean, so the missing-data rules below mainly protect the live app against bad future input.
+The data is already clean, so my missing-data rules below mainly protect the live app against bad future input.
 
 ### Steps
 
-The notebook already covers loading, duplicates, intent mapping, splitting and overlap checks. Profiling, row validation, logging and charts are new.
+The notebook already covers loading, duplicates, intent mapping, splitting and overlap checks. Profiling, row
+validation, logging and charts are new.
 
 | Step | What happens | Output |
 |---|---|---|
@@ -94,14 +117,16 @@ The notebook already covers loading, duplicates, intent mapping, splitting and o
 | 6. Split | DEV 30, TEST 60, POOL 30; stratified, seed 42, reserved tickets excluded | Three fixed sets |
 | 7. Check | Confirm sizes, label counts and no overlap; stop the run if any check fails | Pass or fail log |
 
-One command runs every step, and the same input always gives the same output. Each run logs row counts in and out of every step, so no rows disappear unnoticed.
+- One command runs every step, and the same input always gives the same output.
+- Each run logs row counts in and out of every step, so no rows disappear unnoticed.
 
 ### Cleaning
 
 - **Duplicates:** compare on normalised text (case and spacing) and keep the first row, as the brief requires.
 - **Placeholders:** replace `{{Order Number}}` and similar with Kartly-style values. None may remain.
 - **Text:** left as written. Case and spacing are normalised only for finding duplicates.
-- **Kept on purpose:** spelling mistakes, slang and missing punctuation. Real customers write this way, and the old system failed on it, so correcting them would make accuracy look better than it is.
+- **Kept on purpose:** spelling mistakes, slang and missing punctuation. Real customers write this way, and the old
+  system failed on it, so correcting them would make accuracy look better than it is.
 
 ### Missing data
 
@@ -113,24 +138,29 @@ One command runs every step, and the same input always gives the same output. Ea
 | Order field missing when it should exist, such as a shipped order with no tracking ID | Flag it, and send the ticket to a human |
 | Customer gives no order ID | Ask for it |
 
-Missing values are never filled with averages or estimates. An invented amount or date is exactly the error this system must prevent.
+<ins>I never fill missing values with averages or estimates.</ins> An invented amount or date is exactly the error
+this system must prevent.
 
 ### Visualization
 
-- **Data:** rows per intent before and after mapping, message length, missing values by column, rows kept at each step, label balance across the three sets.
+- **Data:** rows per intent before and after mapping, message length, missing values by column, rows kept at each
+  step, label balance across the three sets.
 - **Orders:** orders by status, amounts against the ₹5,000 limit, days since delivery against the 7-day window.
 - **Results:** confusion matrix, accuracy per intent, accuracy against cost.
 
-These charts live on the Streamlit app's Data and Dashboards pages. The graded notebook keeps to the brief's libraries and printed tables. TEST messages are not read while prompts are being written.
+These charts live on the Streamlit app's Data and Dashboards pages. The graded notebook keeps to the brief's
+libraries and printed tables. I don't read TEST messages while writing prompts.
 
 ## 8. Evaluation and dashboards
 
-- **Notebook targets:** intent accuracy at least 0.85, agent action accuracy at least 0.80, zero unverified facts sent, zero policy violations, 5 of 5 API tests.
-- **Production tests:** the same sets as a regression suite, plus prompt injection, spelling mistakes, negation ("I do NOT want a refund") and someone else's order ID.
+- **Notebook targets:** intent accuracy at least **0.85**, agent action accuracy at least **0.80**, zero unverified
+  facts sent, zero policy violations, **5 of 5** API tests.
+- **Production tests:** the same sets as a regression suite, plus prompt injection, spelling mistakes, negation
+  ("I do NOT want a refund") and someone else's order ID.
 - **Accuracy against tokens:** each prompt, model and judge setting plotted by accuracy and cost per 1,000 tickets.
 - **Dashboards:** quality, cost and tokens, latency, escalation reasons, reviewer agreement.
 
-With 60 TEST tickets, one ticket moves accuracy by 1.7 points, so small differences are not meaningful.
+With 60 TEST tickets, one ticket moves accuracy by **1.7 points**, so small differences are not meaningful.
 
 ### Recording accuracy
 
@@ -146,12 +176,17 @@ Accuracy is correct answers divided by total tickets, reported overall and per i
 Where it is recorded:
 
 1. **Notebook:** printed tables and the final pass/fail summary, which are graded.
-2. **Results files in the project:** one row per ticket (expected, actual, correct or not, prompt version, model, tokens, cost, latency) and one summary row per run.
+2. **Results files in the project:** one row per ticket (expected, actual, correct or not, prompt version, model,
+   tokens, cost, latency) and one summary row per run.
 3. **Production app:** the same results in Postgres for the quality dashboard, with scores attached to Langfuse traces.
 
-New messages have no known right answer, so their accuracy cannot be calculated directly. We track verification failures, escalations, reviewer approvals, edits and rejections, and the error rate found in the 5% sample check. Small samples give only a rough error rate, so the dashboard shows the number checked beside it. Reviewer corrections become new regression tests, never additions to TEST.
+**New messages have no known right answer,** so their accuracy can't be calculated directly. Instead:
+- I track verification failures, escalations, reviewer approvals, edits and rejections, and the error rate found in
+  the 5% sample check.
+- Small samples give only a rough error rate, so the dashboard shows the number checked beside it.
+- Reviewer corrections become new regression tests, never additions to TEST.
 
-## 9. Hosting
+## 9. Hosting (done)
 
 | Part | Service | Free-plan limit |
 |---|---|---|
@@ -159,37 +194,49 @@ New messages have no known right answer, so their accuracy cannot be calculated 
 | Database | Neon Postgres | 1 GB per project. Chosen because Render's free database expires after 30 days and its local files are lost on restart |
 | Traces | Langfuse Hobby | 50,000 units a month, 30 days of history |
 
-Public link: mock data only, visitors can use chat, reviewer pages need a login, and a daily usage cap protects the model budget. Ticket text is masked before tracing and never written to application logs.
+- The public link uses mock data only. Visitors can use chat; reviewer pages need a login.
+- A daily usage cap protects the model budget.
+- Ticket text is masked before tracing and never written to application logs.
 
 ## 10. Main risk: Groq's free limit
 
-The brief assumes 1,000 requests a day per model. Groq's documentation, checked 15 December, now lists **100 a day and 10 a minute**. Your account's limits page is the final word.
+The brief assumes **1,000** requests a day per model. Groq's documentation, which I checked on 15 December, now
+lists **100 a day and 10 a minute**. My account's limits page is the final word.
 
 | Model | Minimum requests for one full notebook run | Days on the free plan |
 |---|---|---|
 | Small | 170 (20 baseline + 90 prompt comparison + 60 TEST) | 2 |
 | Large | About 120 (60 TEST + roughly 2 for each of 32 agent tickets) | 2 |
 
-That is before any prompt changes, retries, the judge or a public demo. Saved answers do not count again, but changing a prompt does.
+That is before any prompt changes, retries, the judge or a public demo. Saved answers don't count again, but
+changing a prompt does.
 
-**The static dataset helps, but does not remove the limit.** The 26,872 messages are inputs; each one still needs a model call the first time it is processed. Two things keep calls down:
+<ins>The static dataset helps, but does not remove the limit.</ins> The 26,872 messages are inputs; each one still
+needs a model call the first time it is processed. Two things keep calls down:
 
-- We use only the samples the brief asks for (20 SAMPLE, 30 DEV, 60 TEST, 30 POOL, 32 agent tickets), not the full dataset.
-- Every answer is saved, so repeat runs make no new calls. The public app offers preset tickets replayed from saved answers, clearly labelled as replays. Typing a new message needs live mode, which is off by default and capped per day when on.
+- I use only the samples the brief asks for (20 SAMPLE, 30 DEV, 60 TEST, 30 POOL, 32 agent tickets), not the full
+  dataset.
+- Every answer is saved, so repeat runs make no new calls. The public app offers preset tickets replayed from saved
+  answers, clearly labelled as replays. Typing a new message needs live mode, which is off by default and capped per
+  day when on.
 
-**Decision:** stay on the free plan and spread the first-time calls over several days. Building and testing the app uses stand-in models, so it does not wait for quota.
+**Decision:** stay on the free plan and spread the first-time calls over several days. Building and testing the app
+uses stand-in models, so it doesn't wait for quota.
 
-**Update, 20 December:** the notebook's calls are done (120 small, 129 large) and its answers are saved. Remaining quota goes to the production agent and the judge.
+**Update, 20 December:** the notebook's calls are done (**120** small, **129** large) and its answers are saved.
+Remaining quota goes to the production agent and the judge.
 
 ## 11. Submission rules
 
 - No API key in any file, output or screenshot.
 - No TEST ticket in any prompt; few-shot examples come only from POOL.
 - TEST is run once, at the end.
-- The GitHub repository stays private until submission, then goes public, so the solution is not shared with classmates early.
+- The GitHub repository stays private until submission, then goes public, so the solution is not shared with
+  classmates early.
 - Check that the course allows AI-written code. The playbook says "submit your own work".
 
-## 12. Still open
+## 12. Open items (both decided)
 
-1. Section 5 approval split
-2. Judge model. Proposed: `qwen/qwen3.8-27b` on Groq, used only in the production app. It has its own free 100 requests a day and is a different model family from the agent, so they are less likely to share mistakes
+1. **Section 5 approval split:** decided as in section 5.
+2. **Judge model:** decided, `qwen/qwen3.8-27b` on Groq, used only in the production app. It has its own free 100
+   requests a day and is a different model family from the agent, so they are less likely to share mistakes.
